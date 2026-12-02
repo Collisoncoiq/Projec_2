@@ -1,0 +1,120 @@
+<!-- index.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard</title>
+  <!-- linking the CSS file -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== PART 1: PROFILE ===== -->
+
+  <!-- this box shows whatever the user typed in the form -->
+  <div id="profile-card">
+    <h2 id="display-name">Your Name Here</h2>
+    <p id="display-email">you@example.com</p>
+  </div>
+
+  <!-- this is the form the user fills out.
+       "novalidate" turns off the browser's default popups so we can
+       show our own friendly messages instead -->
+  <form id="user-form" novalidate>
+    <label for="name">Name</label>
+    <input id="name" placeholder="Name" />
+    <p class="error-message" id="name-error" role="alert"></p>
+
+    <label for="email">Email</label>
+    <input id="email" type="email" placeholder="Email" />
+    <p class="error-message" id="email-error" role="alert"></p>
+
+    <button type="submit">Update Profile</button>
+    <p class="status-message" id="profile-status" role="status"></p>
+  </form>
+
+  <!-- ===== PART 2: TO-DO LIST ===== -->
+
+  <section id="todo-section">
+    <h2>My To-Do List</h2>
+
+    <!-- form for adding a new task -->
+    <form id="todo-form" novalidate>
+      <label for="todo-text">New task</label>
+      <input id="todo-text" placeholder="e.g. Finish JavaScript project" />
+
+      <label for="todo-priority">Priority</label>
+      <select id="todo-priority">
+        <option value="high">High</option>
+        <option value="medium" selected>Medium</option>
+        <option value="low">Low</option>
+      </select>
+
+      <p class="error-message" id="todo-error" role="alert"></p>
+      <button type="submit">Add Task</button>
+    </form>
+
+    <!-- controls for filtering and sorting the list -->
+    <div id="list-controls">
+      <div>
+        <label for="filter-select">Show</label>
+        <select id="filter-select">
+          <option value="all">All tasks</option>
+          <option value="active">Not done yet</option>
+          <option value="done">Completed</option>
+        </select>
+      </div>
+      <div>
+        <label for="sort-select">Sort by</label>
+        <select id="sort-select">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="alpha">A to Z</option>
+          <option value="priority">Priority</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- a quick summary (calculated with reduce) -->
+    <p id="todo-stats"></p>
+
+    <!-- the tasks get added here by JavaScript -->
+    <ul id="todo-list"></ul>
+  </section>
+
+  <!-- ===== JSON "EXTERNAL STORAGE" ===== -->
+
+  <section id="json-section">
+    <h2>Save &amp; Load (JSON)</h2>
+    <p class="hint">
+      "Save" turns your tasks into JSON text. Try clicking Save, then
+      Clear All, then Load to bring everything back. You can also paste
+      your own JSON into the box and load it.
+    </p>
+    <textarea id="json-box" rows="8" spellcheck="false"
+      placeholder="Your tasks as JSON will show up here..."></textarea>
+    <div id="json-buttons">
+      <button type="button" id="save-btn">Save to JSON</button>
+      <button type="button" id="load-btn">Load from JSON</button>
+      <button type="button" id="clear-btn" class="secondary">Clear All</button>
+    </div>
+    <p class="status-message" id="json-status" role="status"></p>
+  </section>
+
+  <!-- ===== PART 3: EXTERNAL DATA (FETCH) ===== -->
+
+  <section id="users-section">
+    <h2>Community Directory</h2>
+    <p class="status-message" id="users-message" role="status"></p>
+    <div id="users-grid"></div>
+    <button type="button" id="view-all-btn" hidden>View All</button>
+  </section>
+
+  <!-- this loads our javascript files (order matters: api -> users -> app) -->
+  <script src="js/api.js"></script>
+  <script src="js/users.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

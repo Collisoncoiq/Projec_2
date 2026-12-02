@@ -1,0 +1,176 @@
+/* style.css */
+
+/* whole page */
+body {
+  font-family: sans-serif;
+  max-width: 760px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+label {
+  display: block;
+  margin-top: 0.5rem;
+  font-weight: bold;
+}
+
+/* profile card */
+#profile-card {
+  border: 2px solid #ccc;
+  padding: 1rem;
+  border-radius: 8px;
+  background: #f9f9f9;
+}
+
+/* inputs, dropdowns, and buttons fill the width */
+form input,
+form select,
+form button,
+#list-controls select,
+#json-box {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0.25rem 0 0.5rem;
+  padding: 0.5rem;
+}
+
+button {
+  background: #2b6cb0;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* separate the sections */
+#todo-section,
+#json-section,
+#users-section {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 2px solid #eee;
+}
+
+/* validation messages */
+input.invalid {
+  border: 2px solid #c53030;
+}
+
+.error-message,
+.status-message.error {
+  color: #c53030;
+}
+
+.status-message.success {
+  color: #276749;
+}
+
+/* filter and sort dropdowns side by side; JSON buttons in a row */
+#list-controls,
+#json-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#list-controls div,
+#json-buttons button {
+  flex: 1;
+  padding: 0.5rem;
+}
+
+/* to-do list */
+#todo-list {
+  list-style: none;
+  padding: 0;
+}
+
+#todo-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  margin-bottom: 0.4rem;
+  border: 1px solid #ddd;
+  border-left-width: 6px; 
+  border-radius: 6px;
+}
+
+#todo-list li.high   { border-left-color: #e53e3e; }
+#todo-list li.medium { border-left-color: #dd9b1c; }
+#todo-list li.low    { border-left-color: #38a169; }
+
+.task-text {
+  flex: 1;
+}
+
+#todo-list li.done .task-text {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.badge {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.delete-btn {
+  background: none;
+  color: #c53030;
+}
+
+#empty-message {
+  justify-content: center;
+  color: #888;
+}
+
+/* JSON box */
+#json-box {
+  font-family: monospace;
+}
+
+/* ===== PART 3: external data ===== */
+
+.status-message.loading { color: #2b6cb0; }
+.status-message.empty   { color: #666; }
+
+/* responsive cards: as many columns as fit */
+#users-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.user-card {
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+/* hover effect */
+.user-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+.user-card h3,
+.user-card p {
+  margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.user-card button {
+  padding: 0.4rem 0.8rem;
+  margin-right: 0.25rem;
+}
+
+.details[hidden],
+#view-all-btn[hidden] {
+  display: none;
+}
+
+#view-all-btn {
+  padding: 0.5rem 1rem;
+}
