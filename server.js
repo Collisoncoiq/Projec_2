@@ -1,17 +1,12 @@
-// server.js
-// Serves the dashboard's static files from /public.
-// Elastic Beanstalk tells the app which port to use through process.env.PORT.
-
-const express = require("express");
-const path = require("path");
-
+const express = require('express');
 const app = express();
-const PORT = process.env.PORT || 3000;
 
-app.use(express.static(path.join(__dirname, "public")));
+const greeting = process.env.GREETING || 'Hello from your deployed app!';
 
-app.get("/health", (req, res) => res.send("OK"));
+app.get('/api/message', (req, res) => {
+  res.json({ message: greeting });
+});
 
-app.listen(PORT, () => {
-  console.log("Dashboard running on port " + PORT);
+app.listen(3000, () => {
+  console.log('Server is running on http://localhost:3000');
 });
